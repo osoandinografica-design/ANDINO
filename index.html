@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>FÚTBOL O MUERTE - App Oficial</title>
+  
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FOM Club">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/img/escudo.png">
+  <link rel="apple-touch-icon" href="assets/img/escudo.png">
+
+  <!-- Google Fonts: Inter & Montserrat for sports aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="assets/img/escudo.png" alt="Escudo FOM" class="header-logo" id="headerLogo">
+        <div class="header-title">
+          <span class="club-tag">CLUB AMATEUR</span>
+          <h1>FÚTBOL O MUERTE</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnShareApp" title="Compartir App" onclick="app.shareApp()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Ajustes y Backup" onclick="app.openSettingsModal()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views Container -->
+    <main class="app-main" id="mainContent">
+
+      <!-- ============================================== -->
+      <!-- VIEW 1: INICIO / DASHBOARD -->
+      <!-- ============================================== -->
+      <section id="view-inicio" class="app-view active">
+        
+        <!-- Banner / Hero Card -->
+        <div class="hero-banner">
+          <div class="hero-bg-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-badge-row">
+              <span class="badge badge-gold">TEMPORADA 2026</span>
+              <span class="badge badge-skull">☠️ FOM CLUB</span>
+            </div>
+            <h2 class="hero-title">EL FÚTBOL NOS SALVA</h2>
+            <p class="hero-subtitle" id="heroMotto">"FÚTBOL O MUERTE — Amistad, pasión y desahogo"</p>
+          </div>
+        </div>
+
+        <!-- Manifiesto del Club Card -->
+        <div class="section-container">
+          <div class="card manifesto-card">
+            <div class="manifesto-header">
+              <img src="assets/img/escudo.png" alt="Escudo FOM" class="manifesto-crest">
+              <div>
+                <span class="manifesto-tag">NUESTRA MÍSTICA</span>
+                <h3 class="manifesto-title">FÚTBOL O MUERTE</h3>
+              </div>
+            </div>
+            <p class="manifesto-text">
+              “Somos un club, un grupo de amigos que decidimos jugar al fútbol para despegarnos por un momento de algunas realidades difíciles de la vida y de la rutina desgastante de la semana. El fútbol nos divierte, nos une y nos hace por momentos un poco más felices.”
+            </p>
+            <div class="manifesto-pills">
+              <span>⚽ Pasión</span>
+              <span>🤝 Amistad</span>
+              <span>🔥 Desahogo</span>
+              <span>🍺 Tercer Tiempo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Match Card -->
+        <div class="section-container">
+          <div class="section-header-inline">
+            <h3 class="section-title">📅 Próximo Partido</h3>
+            <button class="btn-text" onclick="app.navigate('partidos')">Ver todos</button>
+          </div>
+          <div id="nextMatchCard" class="card match-hero-card">
+            <!-- Dynamic content injected by app.js -->
+          </div>
+        </div>
+
+        <!-- Quick Summary Stats -->
+        <div class="section-container">
+          <h3 class="section-title">📊 Estadísticas del Equipo</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-played">🏟️</div>
+              <div class="stat-num" id="statMatchesPlayed">0</div>
+              <div class="stat-label">Jugados</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-won">🏆</div>
+              <div class="stat-num" id="statMatchesWon">0</div>
+              <div class="stat-label">Victorias</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-goals">⚽</div>
+              <div class="stat-num" id="statGoalsScored">0</div>
+              <div class="stat-label">Goles FOM</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-squad">👥</div>
+              <div class="stat-num" id="statSquadCount">18</div>
+              <div class="stat-label">Plantel</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Scorers & MVPs preview -->
+        <div class="section-container">
+          <div class="two-col-grid">
+            <!-- Top Scorer Widget -->
+            <div class="widget-card">
+              <div class="widget-header">
+                <h4>🎯 Goleador</h4>
+              </div>
+              <div id="topScorerWidget" class="widget-body">
+                <!-- dynamic -->
+              </div>
+            </div>
+            <!-- MVP Widget -->
+            <div class="widget-card">
+              <div class="widget-header">
+                <h4>⭐ Figura / MVP</h4>
+              </div>
+              <div id="topMvpWidget" class="widget-body">
+                <!-- dynamic -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="section-container mb-bottom-safe">
+          <h3 class="section-title">⚡ Acciones Rápidas</h3>
+          <div class="quick-actions-row">
+            <button class="quick-action-btn" onclick="app.openAddMatchModal()">
+              <span class="action-emoji">📅</span>
+              <span>Cargar Partido</span>
+            </button>
+            <button class="quick-action-btn" onclick="app.navigate('pizarra')">
+              <span class="action-emoji">📋</span>
+              <span>Armar Formación</span>
+            </button>
+            <button class="quick-action-btn" onclick="app.openAddPhotoModal()">
+              <span class="action-emoji">📸</span>
+              <span>Subir Foto</span>
+            </button>
+            <button class="quick-action-btn" onclick="app.openAddExpenseModal()">
+              <span class="action-emoji">💵</span>
+              <span>Anotar Pago</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 2: PLANTEL / JUGADORES -->
+      <!-- ============================================== -->
+      <section id="view-plantel" class="app-view">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 class="view-title">Plantel Oficial</h2>
+            <span class="view-subtitle" id="rosterCount">18 jugadores</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAddPlayerModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo Jugador
+          </button>
+        </div>
+
+        <!-- Search and Position Filters -->
+        <div class="filter-bar">
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="playerSearchInput" placeholder="Buscar por nombre o apodo..." oninput="app.filterPlayers()">
+          </div>
+          <div class="position-chips">
+            <button class="chip active" data-pos="TODOS" onclick="app.setPlayerPositionFilter('TODOS')">Todos</button>
+            <button class="chip" data-pos="ARQ" onclick="app.setPlayerPositionFilter('ARQ')">Arqueros</button>
+            <button class="chip" data-pos="DEF" onclick="app.setPlayerPositionFilter('DEF')">Defensores</button>
+            <button class="chip" data-pos="MED" onclick="app.setPlayerPositionFilter('MED')">Volantes</button>
+            <button class="chip" data-pos="DEL" onclick="app.setPlayerPositionFilter('DEL')">Delanteros</button>
+          </div>
+        </div>
+
+        <!-- Players Grid -->
+        <div id="playersGrid" class="players-grid mb-bottom-safe">
+          <!-- Dynamic cards injected by app.js -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 3: PARTIDOS & FIXTURE -->
+      <!-- ============================================== -->
+      <section id="view-partidos" class="app-view">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 class="view-title">Partidos & Fixture</h2>
+            <span class="view-subtitle">Historial y próximos encuentros</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAddMatchModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo Partido
+          </button>
+        </div>
+
+        <!-- Match Tabs: Próximos / Jugados -->
+        <div class="tabs-segmented">
+          <button class="tab-btn active" id="tabMatchUpcoming" onclick="app.setMatchTab('upcoming')">Próximos</button>
+          <button class="tab-btn" id="tabMatchPlayed" onclick="app.setMatchTab('played')">Resultados Jugados</button>
+        </div>
+
+        <div id="matchesList" class="matches-container mb-bottom-safe">
+          <!-- Injected dynamically -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 4: PIZARRA TÁCTICA -->
+      <!-- ============================================== -->
+      <section id="view-pizarra" class="app-view">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 class="view-title">Pizarra Táctica</h2>
+            <span class="view-subtitle">Alineación del equipo</span>
+          </div>
+          <div class="header-btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="app.clearTacticLineup()">Limpiar</button>
+            <button class="btn btn-primary btn-sm" onclick="app.shareTacticWhatsApp()">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              Compartir
+            </button>
+          </div>
+        </div>
+
+        <!-- Format & Formation Selectors -->
+        <div class="tactic-controls">
+          <div class="control-group">
+            <label>Tipo de Partido:</label>
+            <select id="tacticFormatSelect" onchange="app.changeTacticFormat()">
+              <option value="f5">Fútbol 5</option>
+              <option value="f7" selected>Fútbol 7</option>
+              <option value="f8">Fútbol 8</option>
+              <option value="f11">Fútbol 11</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Esquema:</label>
+            <select id="tacticFormationSelect" onchange="app.changeTacticFormation()">
+              <!-- dynamically populated -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Pitch Container -->
+        <div class="pitch-outer-wrapper">
+          <div class="pitch-container" id="tacticsPitch">
+            <div class="pitch-markings">
+              <div class="penalty-box top"></div>
+              <div class="penalty-arc top"></div>
+              <div class="center-line"></div>
+              <div class="center-circle"></div>
+              <div class="center-spot"></div>
+              <div class="penalty-box bottom"></div>
+              <div class="penalty-arc bottom"></div>
+            </div>
+            <!-- Slots where players can be placed -->
+            <div id="pitchSlots" class="pitch-slots-layer">
+              <!-- Dynamically populated based on formation -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bench / Available Players Pool -->
+        <div class="bench-container mb-bottom-safe">
+          <div class="bench-header">
+            <h4>🏃‍♂️ Plantel Disponible (Toca un jugador y luego su posición)</h4>
+          </div>
+          <div id="benchPlayersList" class="bench-players-row">
+            <!-- Dynamic player pills -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 5: GALERÍA & FOTOS -->
+      <!-- ============================================== -->
+      <section id="view-galeria" class="app-view">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 class="view-title">Galería & Momentos</h2>
+            <span class="view-subtitle">Asados, tercer tiempo y partidos</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAddPhotoModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Subir Foto
+          </button>
+        </div>
+
+        <div class="filter-chips-scroll">
+          <button class="chip active" data-cat="TODAS" onclick="app.setGalleryCategory('TODAS')">Todas</button>
+          <button class="chip" data-cat="PARTIDOS" onclick="app.setGalleryCategory('PARTIDOS')">Partidos</button>
+          <button class="chip" data-cat="ASADOS" onclick="app.setGalleryCategory('ASADOS')">Asados & Birras</button>
+          <button class="chip" data-cat="INDUMENTARIA" onclick="app.setGalleryCategory('INDUMENTARIA')">Camisetas & Merch</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid mb-bottom-safe">
+          <!-- Dynamic photos injected -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 6: CAJA & FINANZAS -->
+      <!-- ============================================== -->
+      <section id="view-caja" class="app-view">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 class="view-title">Caja & Asados</h2>
+            <span class="view-subtitle">Control de canchas y vaquitas</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAddExpenseModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo Registro
+          </button>
+        </div>
+
+        <!-- Balance Card -->
+        <div class="card balance-card">
+          <div class="balance-title">Saldo en Caja del Club</div>
+          <div class="balance-amount" id="treasuryBalance">$0</div>
+          <div class="balance-row">
+            <div class="bal-col">
+              <span class="bal-label">Ingresos Totales:</span>
+              <span class="bal-val text-green" id="treasuryIncome">$0</span>
+            </div>
+            <div class="bal-col">
+              <span class="bal-label">Gastos Totales:</span>
+              <span class="bal-val text-red" id="treasuryExpenses">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Cancha / Asado Splitter Tool -->
+        <div class="card vaquita-card">
+          <div class="card-header-flex">
+            <h4>🥩 Calculadora de Cancha / Asado</h4>
+            <button class="btn-text" onclick="app.toggleVaquitaCalculator()">Abrir / Cerrar</button>
+          </div>
+          <p class="text-muted text-sm">Dividí el total de la cancha o comida entre los que van a jugar en 1 segundo.</p>
+          <div id="vaquitaCalcBody" class="vaquita-body">
+            <div class="input-group">
+              <label>Costo Total ($):</label>
+              <input type="number" id="calcTotalAmount" placeholder="Ej: 45000" oninput="app.calculateVaquita()">
+            </div>
+            <div class="input-group">
+              <label>Cantidad de Jugadores:</label>
+              <input type="number" id="calcPlayersCount" value="10" min="1" max="25" oninput="app.calculateVaquita()">
+            </div>
+            <div class="vaquita-result-box" id="vaquitaResultBox">
+              <span>Cada uno paga:</span>
+              <strong id="vaquitaPerHead">$0</strong>
+            </div>
+            <button class="btn btn-secondary btn-block mt-2" onclick="app.shareVaquitaWhatsApp()">
+              📲 Enviar Cobro por WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Transactions History -->
+        <div class="section-container mb-bottom-safe">
+          <h3 class="section-title">Movimientos Registrados</h3>
+          <div id="transactionsList" class="transactions-list">
+            <!-- Dynamic list -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile App Style) -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="inicio" onclick="app.navigate('inicio')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" data-view="plantel" onclick="app.navigate('plantel')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Plantel</span>
+      </button>
+      <button class="nav-item" data-view="partidos" onclick="app.navigate('partidos')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Partidos</span>
+      </button>
+      <button class="nav-item" data-view="pizarra" onclick="app.navigate('pizarra')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Pizarra</span>
+      </button>
+      <button class="nav-item" data-view="galeria" onclick="app.navigate('galeria')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Fotos</span>
+      </button>
+      <button class="nav-item" data-view="caja" onclick="app.navigate('caja')">
+        <svg viewBox="0 0 24 24" class="nav-icon"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Caja</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODALS -->
+  <!-- ============================================== -->
+
+  <!-- Modal 1: Player Detail & Edit -->
+  <div id="playerDetailModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modalPlayerTitle">Ficha de Jugador</h3>
+        <button class="modal-close" onclick="app.closeModal('playerDetailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="modalPlayerBody">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add / Edit Player -->
+  <div id="playerFormModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="playerFormTitle">Nuevo Jugador</h3>
+        <button class="modal-close" onclick="app.closeModal('playerFormModal')">&times;</button>
+      </div>
+      <form id="playerForm" class="modal-body" onsubmit="app.savePlayer(event)">
+        <input type="hidden" id="pFormId">
+        
+        <div class="photo-upload-preview-wrapper">
+          <div class="photo-preview-circle" id="pPhotoPreview">
+            <img src="assets/img/escudo.png" id="pPreviewImg" alt="Vista previa">
+          </div>
+          <div class="photo-upload-btn-wrap">
+            <label for="pPhotoInput" class="btn btn-secondary btn-sm">📷 Cambiar Foto</label>
+            <input type="file" id="pPhotoInput" accept="image/*" class="file-input-hidden" onchange="app.handlePhotoUpload(event, 'player')">
+            <span class="text-xs text-muted">Acepta fotos de cámara o galería</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Nombre y Apellido *</label>
+          <input type="text" id="pFormName" required placeholder="Ej: Adrian Caseres">
+        </div>
+        <div class="input-group">
+          <label>Apodo / Nombre de Camiseta</label>
+          <input type="text" id="pFormNickname" placeholder="Ej: Cacho">
+        </div>
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Número (Dorsal)</label>
+            <input type="number" id="pFormNumber" min="1" max="99" placeholder="Ej: 10">
+          </div>
+          <div class="input-group">
+            <label>Posición *</label>
+            <select id="pFormPosition" required>
+              <option value="ARQ">Arquero (ARQ)</option>
+              <option value="DEF">Defensor (DEF)</option>
+              <option value="MED">Mediocampista (MED)</option>
+              <option value="DEL">Delantero (DEL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="three-col-inputs">
+          <div class="input-group">
+            <label>Partidos</label>
+            <input type="number" id="pFormMatches" value="0" min="0">
+          </div>
+          <div class="input-group">
+            <label>Goles</label>
+            <input type="number" id="pFormGoals" value="0" min="0">
+          </div>
+          <div class="input-group">
+            <label>Asistencias</label>
+            <input type="number" id="pFormAssists" value="0" min="0">
+          </div>
+        </div>
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Figura / MVPs</label>
+            <input type="number" id="pFormMvps" value="0" min="0">
+          </div>
+          <div class="input-group">
+            <label>Talle de Camiseta</label>
+            <input type="text" id="pFormSize" placeholder="Ej: L, XL, M">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('playerFormModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Jugador</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add / Edit Match -->
+  <div id="matchFormModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="matchFormTitle">Cargar Partido</h3>
+        <button class="modal-close" onclick="app.closeModal('matchFormModal')">&times;</button>
+      </div>
+      <form id="matchForm" class="modal-body" onsubmit="app.saveMatch(event)">
+        <input type="hidden" id="mFormId">
+        
+        <div class="input-group">
+          <label>Equipo Rival *</label>
+          <input type="text" id="mFormRival" required placeholder="Ej: Los Amigos FC">
+        </div>
+
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Fecha *</label>
+            <input type="date" id="mFormDate" required>
+          </div>
+          <div class="input-group">
+            <label>Hora</label>
+            <input type="time" id="mFormTime">
+          </div>
+        </div>
+
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Lugar / Cancha</label>
+            <input type="text" id="mFormVenue" placeholder="Ej: Cancha El Poli">
+          </div>
+          <div class="input-group">
+            <label>Modalidad</label>
+            <select id="mFormFormat">
+              <option value="Fútbol 5">Fútbol 5</option>
+              <option value="Fútbol 7" selected>Fútbol 7</option>
+              <option value="Fútbol 8">Fútbol 8</option>
+              <option value="Fútbol 11">Fútbol 11</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Estado del Partido</label>
+          <select id="mFormStatus" onchange="app.toggleMatchResultInputs()">
+            <option value="upcoming">Próximo (A disputar)</option>
+            <option value="played">Finalizado (Cargar Resultado)</option>
+          </select>
+        </div>
+
+        <!-- Result section shown if status == played -->
+        <div id="mResultFields" class="result-fields-box hidden">
+          <div class="two-col-inputs">
+            <div class="input-group">
+              <label>Goles FOM</label>
+              <input type="number" id="mFormScoreFOM" min="0" value="0">
+            </div>
+            <div class="input-group">
+              <label>Goles Rival</label>
+              <input type="number" id="mFormScoreRival" min="0" value="0">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Goleadores del partido</label>
+            <input type="text" id="mFormScorers" placeholder="Ej: Edu Panelo (2), Fleco (1)">
+          </div>
+          <div class="input-group">
+            <label>Figura / MVP de la fecha</label>
+            <select id="mFormMvpSelect">
+              <option value="">Seleccionar jugador...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Notas / Info de la convocatoria</label>
+          <textarea id="mFormNotes" rows="2" placeholder="Ej: Llevar remera blanca suplente, llegar 20 min antes."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('matchFormModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Partido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Match Attendance (Convocatoria) -->
+  <div id="matchAttendanceModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Convocatoria de Jugadores</h3>
+        <button class="modal-close" onclick="app.closeModal('matchAttendanceModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="attendanceMatchHeader" class="attendance-match-info"></div>
+        <p class="text-sm text-muted mb-2">Toca cada jugador para marcar si asiste, es duda o no va:</p>
+        <div id="attendancePlayersList" class="attendance-list">
+          <!-- Dynamic items with 3-state buttons -->
+        </div>
+        <div class="modal-actions mt-3">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('matchAttendanceModal')">Cerrar</button>
+          <button type="button" class="btn btn-primary" onclick="app.shareAttendanceWhatsApp()">
+            📲 Compartir Lista en WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Add Photo to Gallery -->
+  <div id="photoFormModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Subir Foto a la Galería</h3>
+        <button class="modal-close" onclick="app.closeModal('photoFormModal')">&times;</button>
+      </div>
+      <form id="photoForm" class="modal-body" onsubmit="app.savePhoto(event)">
+        <div class="photo-upload-box" id="galleryPhotoBox">
+          <img id="gPreviewImg" src="assets/img/bandera.png" class="gallery-preview-image">
+          <label for="gPhotoInput" class="btn btn-secondary btn-sm mt-2">📁 Seleccionar o Tomar Foto</label>
+          <input type="file" id="gPhotoInput" accept="image/*" class="file-input-hidden" required onchange="app.handlePhotoUpload(event, 'gallery')">
+        </div>
+        <div class="input-group">
+          <label>Título / Descripción</label>
+          <input type="text" id="gFormTitle" required placeholder="Ej: Asado post victoria vs Los Amigos">
+        </div>
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Fecha</label>
+            <input type="date" id="gFormDate" required>
+          </div>
+          <div class="input-group">
+            <label>Categoría</label>
+            <select id="gFormCategory">
+              <option value="PARTIDOS">Partido</option>
+              <option value="ASADOS">Asado & Tercer Tiempo</option>
+              <option value="INDUMENTARIA">Camisetas & Merch</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('photoFormModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar en Galería</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Photo Fullscreen Lightbox -->
+  <div id="lightboxModal" class="modal-overlay lightbox-overlay" onclick="app.closeModal('lightboxModal')">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="app.closeModal('lightboxModal')">&times;</button>
+      <img id="lightboxImg" src="" alt="Foto completa">
+      <div class="lightbox-info">
+        <h4 id="lightboxTitle"></h4>
+        <span id="lightboxDate"></span>
+        <button id="btnDeletePhoto" class="btn btn-danger btn-xs mt-2" onclick="app.deletePhotoFromLightbox()">Eliminar Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Add Expense / Income (Caja) -->
+  <div id="expenseFormModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Registrar Movimiento de Caja</h3>
+        <button class="modal-close" onclick="app.closeModal('expenseFormModal')">&times;</button>
+      </div>
+      <form id="expenseForm" class="modal-body" onsubmit="app.saveExpense(event)">
+        <div class="input-group">
+          <label>Tipo de Movimiento</label>
+          <select id="exFormType">
+            <option value="ingreso">💰 Ingreso (Cuota, Pago de jugador, Premio)</option>
+            <option value="gasto">💸 Gasto (Cancha, Árbitro, Asado, Pelotas)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Concepto / Detalle *</label>
+          <input type="text" id="exFormConcept" required placeholder="Ej: Alquiler cancha fecha 3">
+        </div>
+        <div class="two-col-inputs">
+          <div class="input-group">
+            <label>Monto ($) *</label>
+            <input type="number" id="exFormAmount" required min="1" placeholder="Ej: 35000">
+          </div>
+          <div class="input-group">
+            <label>Fecha *</label>
+            <input type="date" id="exFormDate" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>A cargo de / Pagado por</label>
+          <input type="text" id="exFormPayer" placeholder="Ej: Corcho / Todos">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('expenseFormModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Settings & Backup (Sincronización) -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>⚙️ Ajustes & Sincronización</h3>
+        <button class="modal-close" onclick="app.closeModal('settingsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h4>💾 Copia de Seguridad</h4>
+          <p class="text-sm text-muted">Descarga un archivo con todos los datos y fotos del equipo para pasárselo a otro integrante o guardarlo de respaldo.</p>
+          <div class="btn-group-stacked mt-2">
+            <button class="btn btn-primary btn-block" onclick="app.exportDatabase()">
+              ⬇️ Exportar Datos del Equipo (.json)
+            </button>
+            <label for="importDbInput" class="btn btn-secondary btn-block">
+              ⬆️ Importar / Restaurar Datos
+            </label>
+            <input type="file" id="importDbInput" accept=".json" class="file-input-hidden" onchange="app.importDatabase(event)">
+          </div>
+        </div>
+
+        <div class="settings-section mt-3">
+          <h4>📲 Cómo tener la App en tu Celular</h4>
+          <div class="install-guide-box">
+            <p><strong>En Android (Chrome):</strong> Tocá los 3 puntos arriba a la derecha y elegí <em>"Agregar a la pantalla principal"</em> o <em>"Instalar aplicación"</em>.</p>
+            <p class="mt-1"><strong>En iPhone (Safari):</strong> Tocá el botón de Compartir (el cuadradito con la flecha hacia arriba) y elegí <em>"Agregar al inicio"</em>.</p>
+          </div>
+        </div>
+
+        <div class="settings-section mt-3">
+          <h4>⚠️ Reiniciar Datos</h4>
+          <button class="btn btn-danger btn-sm" onclick="app.resetToDefaults()">Restaurar Plantel Inicial FOM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('Service Worker FOM registrado con éxito'))
+          .catch(err => console.log('Error SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>

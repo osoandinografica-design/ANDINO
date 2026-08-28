@@ -1,0 +1,24 @@
+{
+  "name": "Fútbol o Muerte - App Oficial",
+  "short_name": "FOM Club",
+  "description": "Aplicación oficial del club de fútbol amateur Fútbol o Muerte",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "assets/img/escudo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/img/escudo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
